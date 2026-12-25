@@ -6,6 +6,7 @@ struct node {
 };
 //insertion  of node at start
 void insertion_start(node*&head,int value) {
+	cout<<value<<" inserted at the start \n";
 	node*newnode=new node;
 	newnode->data=value;
 	newnode->next=head;
