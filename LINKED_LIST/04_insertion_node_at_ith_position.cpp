@@ -1,60 +1,61 @@
-
 #include<iostream>
 using namespace std;
-struct Node {
-    int data;
-    Node* next;
+struct node {
+	int data;
+	node*next;
 };
-Node* head = NULL;
-void insert(int value, int pos) {
-
-    Node* newNode = new Node();
-    newNode->data = value;
-    newNode->next = NULL;
-    // Insertion at first position
-    if(pos == 1) {
-        newNode->next = head;
-        head = newNode;
+//insertion at specific positioin
+void insertion_ith_positioni(node*& head,int value,int pos) {
+	node* newnode =new node;
+	newnode->data=value;
+    if(pos==1){//insertion at start
+            newnode->next=head;
+            head=newnode;
+            return;
+        }
+    if(pos<1){
+        cout<<"invalid position"<<endl;
+        delete newnode;
         return;
     }
-    Node* temp = head;
-    // Move to the node before the required position
-    for(int i = 1; i < pos - 1 && temp != NULL; i++) {
-        temp = temp->next;
-    }
-    if(temp == NULL) {
-        cout << "Invalid position!" << endl;
-        delete newNode;
-        return;
-    }
-    // Insert the new node
-    newNode->next = temp->next;
-    temp->next = newNode;
-
-    cout << "Node inserted successfully!" << endl;
+    	node*temp=head;
+	for(int i=1; i<pos-1; i++) {//triversing to the specific position
+		if(temp==nullptr) {
+			cout<<"invalid position \n";
+			delete newnode;
+			return;
+		}
+		temp=temp->next;
+	}
+	newnode->next=temp->next;//connect newnode to the next exixting node
+	temp->next=newnode;//connect previous node to the new node  
+	cout<<value <<" inserted at  position "<<pos<<"\n";
 }
-
-void display() {
-    Node* temp = head;
-    while(temp != NULL) {
-        cout << temp->data << " -> ";
-        temp = temp->next;
-    }
-    cout << "NULL" << endl;
+void display(node *head) {
+	cout<<"display \n";
+	node*temp=head;
+	while(temp!=nullptr) {
+		cout<<temp->data<<endl;
+		temp=temp->next;
+	}
+	cout<<"null \n";
 }
 int main() {
+	node* head=new node;
+	node* node1=new node;
+	node* node2=new node;
+	node* node3=new node;
+	head->data=10;
+	node1->data=20;
+	node2->data=30;
+	node3->data=40;
 
-    insert(10, 1);
-    insert(20, 2);
-    insert(30, 3);
+	head->next=node1;
+	node1->next=node2;
+	node2->next=node3;
+	node3->next=nullptr;
 
-    cout << "Original List: ";
-    display();
-
-    insert(15, 2);
-
-    cout << "After Insertion: ";
-    display();
-
-    return 0;
+	display(head);    
+	insertion_ith_positioni(head,70,3);
+	display(head);
 }
