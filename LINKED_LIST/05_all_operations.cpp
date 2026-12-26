@@ -120,7 +120,7 @@ int main() {
 				break;
 			}
 			default:
-				cout<<"invalid choide \n";
+				cout<<"invalid choce \n";
 		}
 	} while(choice!=5);
 }
