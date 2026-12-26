@@ -1,0 +1,53 @@
+#include<iostream>
+using namespace std;
+struct node {
+    int data;
+    node* next;
+};
+void display(node* head) {
+    node* temp = head;
+
+    while(temp != nullptr) {
+        cout <<temp->data<<endl;
+        temp=temp->next;
+    }
+    cout << "NULL\n";
+}
+// Deletion at specific position
+void deletion(node*& head, int p) {
+    node* temp = head;
+    for(int i = 1; i < p-1 && temp != nullptr; i++) {
+        temp = temp->next;
+    }
+
+    if(temp == nullptr || temp->next == nullptr) {
+        cout << "Invalid position\n";
+        return;
+    }
+    node* del = temp->next;
+    temp->next = del->next;
+    delete del;
+}
+
+int main() {
+    node* head = new node{10, nullptr};
+    head->next = new node{20, nullptr};
+    head->next->next = new node{30, nullptr};
+    head->next->next->next = new node{40, nullptr};
+    cout << "Original List:\n";
+    display(head);
+    int p;
+    cout << "Enter position to delete: ";
+    cin >> p;
+    if(p > 1) {
+        deletion(head, p);
+    }
+    else {
+        cout << "Enter position greater than 1\n";
+    }
+
+    cout << "Updated List:\n";
+    display(head);
+
+    return 0;
+}
